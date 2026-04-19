@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>MECAFORGE 3D — Tienda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <div class="nav-in">
+    <div class="nav-logo" onclick="goTab('inicio')">
+      <span class="logo-hex">⬡</span>
+      <span class="logo-name">MECAFORGE<span class="lo-or">3D</span></span>
+      <span class="logo-sede">Pachacútec</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a class="nl active" data-tab="inicio">Inicio</a></li>
+      <li><a class="nl" data-tab="tienda">Tienda</a></li>
+      <li><a class="nl" data-tab="industrial">Piezas Industriales</a></li>
+      <li><a class="nl" data-tab="mecat">Proyectos Mecatrónicos</a></li>
+      <li><a class="nl" data-tab="especiales">Pedidos Especiales</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-search-btn" onclick="toggleSearch()" title="Buscar">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="cart-btn" onclick="goTab('carrito')" title="Carrito">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+      </button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <!-- Search bar slide -->
+  <div class="search-bar" id="searchBar" style="display:none">
+    <div class="sb-in">
+      <input type="text" id="searchInput" placeholder="Buscar figuras, llaveros..." oninput="buscarProductos()">
+      <button onclick="toggleSearch()">✕</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ TAB: INICIO ═══ -->
+<section id="inicio" class="tab active">
+  <div class="hero">
+    <div class="hero-img" style="background-image:url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1600&q=75')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-scan"></div>
+    <div class="hero-cnt">
+      <p class="eyebrow">Ventanilla · Pachacútec · Lima</p>
+      <h1 class="hero-title">FABRICACIÓN<br><span class="c-or">3D DE<br>PRECISIÓN</span></h1>
+      <p class="hero-sub">Figuras personalizadas, llaveros y proyectos mecatrónicos. Tecnología Bambu Lab P1S.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="goTab('tienda')">Ver tienda</button>
+        <button class="btn-ghost" onclick="scrollId('about')">Conocer más ↓</button>
+      </div>
+    </div>
+    <div class="hero-printer">
+      <div class="pframe">
+        <div class="ptop"></div>
+        <div class="pcorner tl"></div><div class="pcorner tr"></div>
+        <div class="pcorner bl"></div><div class="pcorner br"></div>
+        <div class="prail"></div>
+        <div class="phead"></div>
+        <div class="pobj"></div>
+        <div class="pbed"></div>
+      </div>
+      <p class="plabel">Bambu Lab P1S &nbsp;<span class="ldot"></span>&nbsp; Activo</p>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat"><span class="sn" data-t="3">0</span><span class="sl">Colores PLA</span></div>
+    <div class="stat"><span class="sn" data-t="500">0</span><span class="sl">mm/s vel. máx.</span></div>
+    <div class="stat"><span class="sn" data-t="256">0</span><span class="sl">°C cama</span></div>
+    <div class="stat"><span class="sn" data-t="100">0</span><span class="sl">% personalizable</span></div>
+  </div>
+
+  <div id="about" class="sw">
+    <div class="about-g">
+      <div>
+        <p class="eyebrow">Sobre nosotros</p>
+        <h2>Ingeniería y creatividad<br>impresas</h2>
+        <p class="tx2">Somos <strong>MecaForge 3D</strong>, empresa de impresión 3D en Pachacútec. Operamos una <strong>Bambu Lab P1S</strong> con tecnología de punta para crear piezas y figuras personalizadas.</p>
+        <p class="tx2">Detrás de cada pieza hay un <strong>técnico mecatrónico titulado</strong>. Cada pedido revisado y confirmado personalmente.</p>
+        <div class="tags"><span class="tag">PLA Monocromático</span><span class="tag">Pintado artístico</span><span class="tag">IoT & Robótica</span><span class="tag">Pedidos especiales</span></div>
+      </div>
+      <div class="spec-box">
+        <p class="eyebrow">Especificaciones</p>
+        <div class="specl">
+          <div class="sr"><span class="sk">Impresora</span><span class="sv">Bambu Lab P1S</span></div>
+          <div class="sr"><span class="sk">Material</span><span class="sv">PLA (Blanco/Negro/Verde)</span></div>
+          <div class="sr"><span class="sk">Acabado</span><span class="sv">Mono o pintado</span></div>
+          <div class="sr"><span class="sk">Ubicación</span><span class="sv">Pachacútec, Ventanilla</span></div>
+          <div class="sr"><span class="sk">Adelanto</span><span class="sv">50% para iniciar</span></div>
+          <div class="sr"><span class="sk">Técnico</span><span class="sv">Mardik Moreno Huerta</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured products preview -->
+  <div class="featured-wrap">
+    <div class="featured-hdr">
+      <div><p class="eyebrow">Catálogo</p><h2>Productos destacados</h2></div>
+      <button class="btn-ghost" onclick="goTab('tienda')">Ver todo →</button>
+    </div>
+    <div class="prod-grid" id="featuredGrid">
+      <div class="prod-skeleton"></div>
+      <div class="prod-skeleton"></div>
+      <div class="prod-skeleton"></div>
+      <div class="prod-skeleton"></div>
+    </div>
+  </div>
+
+  <!-- Servicios -->
+  <div class="svc-wrap">
+    <div class="svc-bg" style="background-image:url('https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=1400&q=70')"></div>
+    <div class="svc-ov"></div>
+    <div class="svc-in sw">
+      <p class="eyebrow center">Servicios</p>
+      <h2 class="center">Lo que hacemos</h2>
+      <div class="svc-grid">
+        <div class="sc" onclick="goTab('tienda')"><div class="sci">◈</div><h3>Figuras &amp; Llaveros</h3><p class="tx2">Elige de nuestro catálogo, añade al carrito y pide por WhatsApp.</p><span class="sca">Ver tienda →</span></div>
+        <div class="sc coming" onclick="goTab('industrial')"><div class="sc-soon">PRÓXIMAMENTE</div><div class="sci">⬡</div><h3>Piezas Industriales</h3><p class="tx2">PETG, ABS, ASA, Nylon y fibra de carbono.</p><span class="sca">Ver más →</span></div>
+        <div class="sc coming" onclick="goTab('mecat')"><div class="sc-soon">PRÓXIMAMENTE</div><div class="sci">⚡</div><h3>Proyectos Mecatrónicos</h3><p class="tx2">IoT, robótica y automatización completa.</p><span class="sca">Ver más →</span></div>
+        <div class="sc" onclick="goTab('especiales')"><div class="sci">✦</div><h3>Pedidos Especiales</h3><p class="tx2">Figuras desde imagen, esculturas, eventos.</p><span class="sca">Solicitar →</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="fi">
+      <div class="flogo">⬡ MECAFORGE<span class="c-or">3D</span></div>
+      <p class="tx3">Pachacútec · Ventanilla · Lima, Perú</p>
+      <p class="tx3" style="margin-top:4px;font-size:11px;opacity:.4">© 2025 MecaForge 3D</p>
+      <!-- Admin trigger oculto -->
+      <span class="admin-trigger" onclick="tryAdmin()" title="">⬡</span>
+    </div>
+  </footer>
+</section>
+
+<!-- ═══ TAB: TIENDA ═══ -->
+<section id="tienda" class="tab">
+  <div class="store-hero">
+    <div class="sh-img" style="background-image:url('https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=1200&q=70')"></div>
+    <div class="sh-ov"></div>
+    <div class="sh-cnt">
+      <p class="eyebrow">Catálogo completo</p>
+      <h1>Figuras <span class="c-or">&amp; Llaveros</span></h1>
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filters-bar">
+    <div class="filters-in">
+      <div class="filter-group">
+        <span class="fg-lbl">Categoría</span>
+        <div class="filter-btns" id="catFilter">
+          <button class="fb active" data-cat="todos" onclick="setFilter('cat','todos',this)">Todos</button>
+          <button class="fb" data-cat="figura" onclick="setFilter('cat','figura',this)">Figuras</button>
+          <button class="fb" data-cat="llavero" onclick="setFilter('cat','llavero',this)">Llaveros</button>
+          <button class="fb" data-cat="pintado" onclick="setFilter('cat','pintado',this)">Pintados</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="fg-lbl">Precio</span>
+        <div class="filter-btns" id="priceFilter">
+          <button class="fb active" data-price="todos" onclick="setFilter('price','todos',this)">Todos</button>
+          <button class="fb" data-price="0-10" onclick="setFilter('price','0-10',this)">S/0–10</button>
+          <button class="fb" data-price="10-20" onclick="setFilter('price','10-20',this)">S/10–20</button>
+          <button class="fb" data-price="20-50" onclick="setFilter('price','20-50',this)">S/20–50</button>
+          <button class="fb" data-price="50+" onclick="setFilter('price','50+',this)">S/50+</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="fg-lbl">Color</span>
+        <div class="filter-btns" id="colorFilter">
+          <button class="fb active" data-color="todos" onclick="setFilter('color','todos',this)">Todos</button>
+          <button class="fb" data-color="Blanco" onclick="setFilter('color','Blanco',this)">Blanco</button>
+          <button class="fb" data-color="Negro" onclick="setFilter('color','Negro',this)">Negro</button>
+          <button class="fb" data-color="Verde claro" onclick="setFilter('color','Verde claro',this)">Verde</button>
+          <button class="fb" data-color="Pintado" onclick="setFilter('color','Pintado',this)">Pintado</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="fg-lbl">Ordenar</span>
+        <select class="sort-sel" onchange="setSort(this.value)">
+          <option value="default">Destacados</option>
+          <option value="price-asc">Menor precio</option>
+          <option value="price-desc">Mayor precio</option>
+          <option value="name">A–Z</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="store-body sw">
+    <div class="results-info" id="resultsInfo"></div>
+    <div class="prod-grid" id="storeGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none">
+      <p>No se encontraron productos con esos filtros.</p>
+      <button class="btn-ghost" onclick="resetFilters()">Limpiar filtros</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TAB: CARRITO ═══ -->
+<section id="carrito" class="tab">
+  <div class="cart-page sw">
+    <div class="cart-hdr">
+      <h1>Tu <span class="c-or">Carrito</span></h1>
+      <button class="btn-ghost" onclick="goTab('tienda')" style="font-size:13px">← Seguir comprando</button>
+    </div>
+    <div class="cart-layout">
+      <div class="cart-items-col">
+        <div id="cartItemsList"></div>
+      </div>
+      <div class="cart-summary-col">
+        <div class="cart-summary" id="cartSummary"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TAB: INDUSTRIAL ═══ -->
+<section id="industrial" class="tab">
+  <div class="coming-page">
+    <div class="cp-bg">PRONTO</div>
+    <div class="cp-cnt">
+      <div class="cp-badge">PRÓXIMAMENTE</div>
+      <h1>Piezas<br><span class="c-or">Industriales</span></h1>
+      <p class="tx2">Cuando la línea de figuras escale, incorporaremos materiales avanzados para ingeniería.</p>
+      <div class="mat-grid">
+        <div class="mc"><span class="mn">PETG</span><span class="md">Química</span></div>
+        <div class="mc"><span class="mn">ABS</span><span class="md">Calor</span></div>
+        <div class="mc"><span class="mn">ASA</span><span class="md">UV</span></div>
+        <div class="mc dim"><span class="mn">Nylon</span><span class="md">Flex.</span></div>
+        <div class="mc dim"><span class="mn">CF</span><span class="md">Rigidez</span></div>
+      </div>
+      <!-- Admin puede añadir productos aquí también -->
+      <div class="coming-products sw" id="industrialGrid" style="margin-top:32px"></div>
+      <button class="btn-primary" style="margin-top:24px" onclick="goTab('especiales')">Consulta especial →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TAB: MECATRÓNICA ═══ -->
+<section id="mecat" class="tab">
+  <div class="mecat-hero">
+    <div class="mh-img" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=70')"></div>
+    <div class="mh-ov"></div>
+    <div class="mh-grid"></div>
+    <div class="mh-cnt">
+      <div class="cp-badge">PRÓXIMAMENTE</div>
+      <p class="eyebrow" style="margin-top:14px">Mecatrónica · IoT · Robótica</p>
+      <h1>Proyectos<br><span class="c-or">Mecatrónicos</span></h1>
+      <p class="tx2" style="max-width:520px;margin:12px auto 0">Sistemas completos: estructura 3D + electrónica + IoT. Proyectos propios y a medida.</p>
+    </div>
+  </div>
+  <div class="sw">
+    <div class="coming-products" id="mecatGrid" style="margin-bottom:24px"></div>
+  </div>
+  <div class="pillars sw">
+    <div class="pillar">
+      <div class="pi pi1"><div class="pi-ov"></div><div class="pi-lbl">ESTRUCTURA 3D</div></div>
+      <div class="pb"><h3>Fabricación 3D</h3><p class="tx2">Piezas estructurales con tolerancias de ingeniería.</p><span class="pt">Bambu Lab P1S</span><span class="pt">PLA/PETG/ABS</span></div>
+    </div>
+    <div class="pillar">
+      <div class="pi pi2"><div class="pi-ov"></div><div class="pi-lbl">ELECTRÓNICA</div></div>
+      <div class="pb"><h3>Integración electrónica</h3><p class="tx2">Circuitos, sensores, actuadores y control embebido.</p><span class="pt">Arduino/ESP32</span><span class="pt">Sensores IoT</span></div>
+    </div>
+    <div class="pillar">
+      <div class="pi pi3"><div class="pi-ov"></div><div class="pi-lbl">PROGRAMACIÓN IoT</div></div>
+      <div class="pb"><h3>Software &amp; IoT</h3><p class="tx2">WiFi/BT, dashboards en tiempo real, automatización.</p><span class="pt">C++/Python</span><span class="pt">MQTT/HTTP</span></div>
+    </div>
+  </div>
+  <div class="sw" style="text-align:center;padding-bottom:60px">
+    <button class="btn-primary" onclick="goTab('especiales')">¿Tienes un proyecto? Contáctanos →</button>
+  </div>
+</section>
+
+<!-- ═══ TAB: ESPECIALES ═══ -->
+<section id="especiales" class="tab">
+  <div class="page-hero">
+    <div class="ph-img" style="background-image:url('https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=1200&q=70')"></div>
+    <div class="ph-ov"></div>
+    <div class="ph-cnt">
+      <p class="eyebrow">Fuera del catálogo</p>
+      <h1>Pedidos <span class="c-or">Especiales</span></h1>
+      <p class="page-sub">Figuras desde imagen, eventos, esculturas y proyectos únicos.</p>
+    </div>
+  </div>
+  <div class="esp-wrap sw">
+    <div class="esp-l">
+      <h3>¿Qué entra aquí?</h3>
+      <div class="etl">
+        <div class="et"><span class="eico">◈</span><div><strong>Figura desde imagen</strong><p class="tx2">Tu personaje o mascota modelado e impreso.</p></div></div>
+        <div class="et"><span class="eico">◈</span><div><strong>Modelos exclusivos</strong><p class="tx2">Anime, videojuegos, películas poco comunes.</p></div></div>
+        <div class="et"><span class="eico">◈</span><div><strong>Eventos</strong><p class="tx2">Souvenirs, bodas, cumpleaños, graduaciones.</p></div></div>
+        <div class="et"><span class="eico">◈</span><div><strong>Arte 3D</strong><p class="tx2">Bustos, trofeos, piezas decorativas únicas.</p></div></div>
+        <div class="et"><span class="eico">⚡</span><div><strong>Proyectos mecatrónicos</strong><p class="tx2">Consulta anticipada mientras preparamos la línea oficial.</p></div></div>
+      </div>
+    </div>
+    <div class="esp-r">
+      <h3>Cuéntanos tu proyecto</h3>
+      <p class="tx2" style="margin-bottom:16px;font-size:13px">Te respondemos por WhatsApp con cotización personalizada.</p>
+      <div class="esp-form">
+        <div class="ff"><label>Tu nombre *</label><input type="text" id="espNom" placeholder="¿Cómo te llamamos?"></div>
+        <div class="ff"><label>Tipo de pedido</label>
+          <select id="espTipo"><option>Figura desde imagen/foto</option><option>Diseño personalizado</option><option>Pedido para evento</option><option>Escultura / arte 3D</option><option>Proyecto mecatrónico</option><option>Otro</option></select>
+        </div>
+        <div class="ff"><label>Describe tu proyecto *</label><textarea class="det-area" id="espDesc" placeholder="Cuéntanos: qué quieres, tamaño, cantidad, fecha que necesitas..."></textarea></div>
+        <div class="ff"><label>Distrito</label><input type="text" id="espDist" placeholder="ej: Callao, Miraflores..."></div>
+        <button class="wa-btn" onclick="enviarEspecial()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Enviar consulta por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MODAL: PRODUCTO ═══ -->
+<div class="modal-bg" id="productModal" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeProductModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: CHECKOUT ═══ -->
+<div class="modal-bg" id="checkoutModal" onclick="closeCheckoutEvent(event)">
+  <div class="modal-box checkout-box" id="checkoutBox">
+    <button class="modal-close" onclick="closeCheckout()">✕</button>
+    <div id="checkoutContent"></div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: ADMIN ═══ -->
+<div class="modal-bg" id="adminModal" onclick="closeAdminEvent(event)">
+  <div class="modal-box admin-box" id="adminBox">
+    <button class="modal-close" onclick="closeAdmin()">✕</button>
+    <div id="adminContent"></div>
+  </div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
